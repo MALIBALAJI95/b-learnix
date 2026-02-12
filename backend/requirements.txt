@@ -1,0 +1,11 @@
+FastAPI
+uvicorn
+pydantic
+sqlalchemy
+asyncpg
+openai
+faiss-cpu
+python-dotenv
+requests
+pytest
+httpx
