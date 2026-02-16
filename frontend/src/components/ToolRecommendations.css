@@ -1,0 +1,17 @@
+.tool-recommendations {
+  width: 100%;
+}
+
+.tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.no-tools {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin: 0;
+}

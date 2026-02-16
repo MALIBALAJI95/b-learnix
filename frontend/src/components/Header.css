@@ -1,0 +1,48 @@
+.header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 24px 0;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.logo h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.logo .tagline {
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 500;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .logo h1 {
+    font-size: 24px;
+  }
+  
+  .logo .tagline {
+    font-size: 11px;
+  }
+}

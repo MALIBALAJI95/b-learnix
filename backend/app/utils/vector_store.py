@@ -1,21 +1,51 @@
-from typing import List, Any
-import numpy as np
-from your_vector_database_client import VectorDatabaseClient  # Replace with actual client import
+from qdrant_client import QdrantClient
+from qdrant_client.http.models import VectorParams, Distance, PointStruct
+from typing import List
+import uuid
+
 
 class VectorStore:
-    def __init__(self, db_url: str):
-        self.client = VectorDatabaseClient(db_url)
+    def __init__(self):
+        self.client = QdrantClient(host="localhost", port=6333)
+        self.collection_name = "b_learnix_tools"
 
-    def index(self, vectors: List[np.ndarray], metadata: List[dict]) -> None:
-        for vector, meta in zip(vectors, metadata):
-            self.client.index(vector.tolist(), meta)
+        self._ensure_collection()
 
-    def query(self, vector: np.ndarray, top_k: int = 5) -> List[dict]:
-        results = self.client.query(vector.tolist(), top_k)
-        return results
+    def _ensure_collection(self):
+        collections = self.client.get_collections().collections
+        names = [c.name for c in collections]
 
-    def delete(self, vector_id: str) -> None:
-        self.client.delete(vector_id)
+        if self.collection_name not in names:
+            self.client.create_collection(
+                collection_name=self.collection_name,
+                vectors_config=VectorParams(
+                    size=384,
+                    distance=Distance.COSINE
+                )
+            )
 
-    def update(self, vector_id: str, new_vector: np.ndarray, new_metadata: dict) -> None:
-        self.client.update(vector_id, new_vector.tolist(), new_metadata)
+    def add_documents(self, embeddings: List[List[float]], payloads: List[dict]):
+        points = []
+
+        for emb, payload in zip(embeddings, payloads):
+            points.append(
+                PointStruct(
+                    id=str(uuid.uuid4()),
+                    vector=emb,
+                    payload=payload
+                )
+            )
+
+        self.client.upsert(
+            collection_name=self.collection_name,
+            points=points
+        )
+
+    def search(self, query_embedding: List[float], top_k: int = 5):
+        results = self.client.search(
+            collection_name=self.collection_name,
+            query_vector=query_embedding,
+            limit=top_k
+        )
+
+        return [r.payload for r in results]

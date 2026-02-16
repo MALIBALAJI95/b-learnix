@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List
-from ..services.rag_service import RagService
+from app.services.rag_service import RagService
 
 router = APIRouter()
 rag_service = RagService()

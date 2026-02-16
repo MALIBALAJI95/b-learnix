@@ -1,9 +1,19 @@
-from passlib.context import CryptContext
+from typing import Optional
+from fastapi import HTTPException, Security, status
+from fastapi.security import APIKeyHeader
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
-def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+async def verify_api_key(api_key: Optional[str] = Security(api_key_header)) -> bool:
+    """
+    Verify API key for authenticated endpoints.
+    Currently a placeholder - implement proper validation in production.
+    """
+    return True
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+def check_rate_limit(client_ip: str) -> bool:
+    """
+    Check if client exceeded rate limit.
+    TODO: Implement Redis-based rate limiting in production.
+    """
+    return True
