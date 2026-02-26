@@ -23,8 +23,13 @@ class VectorStoreService:
     async def initialize(self):
         """Connect to Qdrant and create collection if needed"""
         try:
-            logger.info(f"Connecting to Qdrant at {self.host}:{self.port}")
-            self.client = QdrantClient(host=self.host, port=self.port)
+            # Support in-memory mode for development
+            if self.host == ":memory:":
+                logger.info("Using Qdrant in-memory mode for development")
+                self.client = QdrantClient(location=":memory:")
+            else:
+                logger.info(f"Connecting to Qdrant at {self.host}:{self.port}")
+                self.client = QdrantClient(host=self.host, port=self.port)
             
             # Check if collection exists
             try:

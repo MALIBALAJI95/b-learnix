@@ -1,0 +1,382 @@
+[
+  {
+    "id": "canva_edu",
+    "name": "Canva (Education Plan)",
+    "description": "Free graphic design tool for creating worksheets, presentations, and posters. Perfect for creating visual learning materials and engaging classroom content.",
+    "category": "lesson_planning",
+    "url": "https://www.canva.com/education/",
+    "documentation_url": "https://www.canva.com/learn/",
+    "is_free": true,
+    "tags": ["design", "worksheets", "presentations", "graphics", "visual learning"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Sign up for Education Plan",
+        "description": "Go to canva.com and sign up for the free Education plan using your school email address for verification."
+      },
+      {
+        "title": "Choose a Template",
+        "description": "Click 'Create a design' and search from 1000+ education templates including worksheets, presentations, and posters."
+      },
+      {
+        "title": "Customize Your Design",
+        "description": "Use the drag-and-drop interface to customize with your content. Maintain consistent colors for a professional look."
+      },
+      {
+        "title": "Download and Share",
+        "description": "Download as PDF for printing or PNG for digital sharing. You can also generate a share link."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Custom Worksheet",
+        "description": "Create subject-specific worksheets",
+        "template": "Create a {subject} worksheet for {grade_level} students on {topic} with {number} questions"
+      },
+      {
+        "title": "Visual Presentation",
+        "description": "Design engaging presentations",
+        "template": "Design a presentation about {topic} for {grade_level} with visual examples and key concepts"
+      }
+    ]
+  },
+  {
+    "id": "quizizz",
+    "name": "Quizizz",
+    "description": "Gamified quiz platform for interactive assessments and homework. Engage students with real-time quizzes and leaderboards.",
+    "category": "quiz_creation",
+    "url": "https://quizizz.com",
+    "documentation_url": "https://support.quizizz.com",
+    "is_free": true,
+    "tags": ["quiz", "assessment", "gamification", "homework", "real-time", "engagement"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Create Teacher Account",
+        "description": "Sign up for a free teacher account at quizizz.com - takes less than 2 minutes."
+      },
+      {
+        "title": "Create or Find Quiz",
+        "description": "Create a new quiz or search from 50+ million public quizzes created by other teachers."
+      },
+      {
+        "title": "Add Questions",
+        "description": "Add or customize questions. Supports multiple choice, fill-in-the-blank, polls, and more."  
+      },
+      {
+        "title": "Share with Students",
+        "description": "Share quiz code with students or assign as homework. Real-time leaderboard keeps students engaged."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Subject Quiz",
+        "description": "Create engaging quizzes",
+        "template": "Create {number} multiple choice questions about {topic} for {grade_level} with fun explanations"
+      }
+    ]
+  },
+  {
+    "id": "kahoot",
+    "name": "Kahoot!",
+    "description": "Game-based learning platform for creating interactive quizzes and engaging students through play.",
+    "category": "quiz_creation",
+    "url": "https://kahoot.com",
+    "documentation_url": "https://support.kahoot.com",
+    "is_free": true,
+    "tags": ["quiz", "games", "engagement", "assessment", "classroom"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Sign Up",
+        "description": "Create a free teacher account at kahoot.com"
+      },
+      {
+        "title": "Create Kahoot",
+        "description": "Click 'Create' and choose question types - quiz, true/false, puzzle, etc."
+      },
+      {
+        "title": "Add Questions and Media",
+        "description": "Add questions with optional images and videos. Set time limits for each question."
+      },
+      {
+        "title": "Host Live Game",
+        "description": "Share game PIN with students and host a live game session with real-time results."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Interactive Quiz Game",
+        "description": "Create game-based assessments",
+        "template": "Create a Kahoot with {number} questions about {topic} for {grade_level} students"
+      }
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "description": "AI assistant for lesson planning, generating content, and creating educational materials. Free tier available.",
+    "category": "lesson_planning",
+    "url": "https://chat.openai.com",
+    "documentation_url": "https://help.openai.com/en/",
+    "is_free": true,
+    "tags": ["ai", "lesson planning", "content generation", "writing", "ideas"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Create Account",
+        "description": "Sign up at chat.openai.com with email or Google account (free tier available)"
+      },
+      {
+        "title": "Write Clear Prompts",
+        "description": "Be specific about grade level, subject, and what you need. Include context about your students."
+      },
+      {
+        "title": "Refine Outputs",
+        "description": "Ask for modifications, different versions, or adjustments to better fit your needs."
+      },
+      {
+        "title": "Save and Organize",
+        "description": "Keep useful prompts and responses in a document for future use."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Lesson Plan Generator",
+        "description": "Create complete lesson plans",
+        "template": "Create a {duration} lesson plan for {grade_level} students on {topic} including objectives, activities, and assessment"
+      },
+      {
+        "title": "Differentiated Activities",
+        "description": "Generate activities for different learning levels",
+        "template": "Create 3 activities about {topic} differentiated for below-level, on-level, and above-level {grade_level} students"
+      }
+    ]
+  },
+  {
+    "id": "google_classroom",
+    "name": "Google Classroom",
+    "description": "Free learning management system for assignments, communication, and classroom organization.",
+    "category": "classroom_management",
+    "url": "https://classroom.google.com",
+    "documentation_url": "https://support.google.com/edu/classroom",
+    "is_free": true,
+    "tags": ["lms", "assignments", "grading", "communication", "organization"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Set Up Classroom",
+        "description": "Create a class with your Google account. Customize with a theme and class details."
+      },
+      {
+        "title": "Invite Students",
+        "description": "Share class code or email invitations to students to join your classroom."
+      },
+      {
+        "title": "Post Assignments",
+        "description": "Create assignments, attach materials, set due dates, and assign points."
+      },
+      {
+        "title": "Grade and Communicate",
+        "description": "Review submissions, provide feedback, return grades, and communicate with students."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Assignment Creation",
+        "description": "Design classroom assignments",
+        "template": "Create a {type} assignment on {topic} for {grade_level} with instructions and rubric"
+      }
+    ]
+  },
+  {
+    "id": "padlet",
+    "name": "Padlet",
+    "description": "Digital bulletin board for collaboration, brainstorming, and sharing resources with students.",
+    "category": "collaboration",
+    "url": "https://padlet.com",
+    "documentation_url": "https://padlet.help",
+    "is_free": true,
+    "tags": ["collaboration", "brainstorming", "sharing", "interactive", "multimedia"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Create Padlet",
+        "description": "Sign up and create a new padlet. Choose from various layouts - wall, stream, grid, etc."
+      },
+      {
+        "title": "Customize",
+        "description": "Add a title, description, and background. Set permissions for student collaboration."
+      },
+      {
+        "title": "Add Content",
+        "description": "Post text, images, videos, links, files. Students can add their own posts."
+      },
+      {
+        "title": "Share with Class",
+        "description": "Share link or QR code with students. They can contribute without creating an account."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Collaborative Board",
+        "description": "Create discussion and sharing spaces",
+        "template": "Design a Padlet for {grade_level} students to share {type_of_content} about {topic}"
+      }
+    ]
+  },
+  {
+    "id": "edpuzzle",
+    "name": "Edpuzzle",
+    "description": "Transform videos into interactive lessons with embedded questions and analytics.",
+    "category": "video_lessons",
+    "url": "https://edpuzzle.com",
+    "documentation_url": "https://support.edpuzzle.com",
+    "is_free": true,
+    "tags": ["video", "interactive", "assessment", "flipped classroom", "engagement"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Find or Upload Video",
+        "description": "Search from YouTube, Khan Academy, TED-Ed, or upload your own video."
+      },
+      {
+        "title": "Add Questions",
+        "description": "Insert multiple choice or open-ended questions at key points in the video."
+      },
+      {
+        "title": "Assign to Class",
+        "description": "Assign video to your class with a due date. Students must answer questions to progress."
+      },
+      {
+        "title": "Review Analytics",
+        "description": "See who watched, how long they watched, and how they answered questions."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Interactive Video Lesson",
+        "description": "Create video-based lessons",
+        "template": "Transform a video on {topic} for {grade_level} with {number} comprehension questions"
+      }
+    ]
+  },
+  {
+    "id": "flipgrid",
+    "name": "Flipgrid",
+    "description": "Video discussion platform for student voice and engagement through recorded responses.",
+    "category": "collaboration",
+    "url": "https://info.flip.com",
+    "documentation_url": "https://help.flip.com",
+    "is_free": true,
+    "tags": ["video", "discussion", "student voice", "engagement", "reflection"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Create Topic",
+        "description": "Post a question or prompt for students to respond to via video."
+      },
+      {
+        "title": "Customize Settings",
+        "description": "Set video length limits, moderation preferences, and enable/disable features."
+      },
+      {
+        "title": "Share with Students",
+        "description": "Give students the Flip code or link to access and record their responses."
+      },
+      {
+        "title": "Respond and Engage",
+        "description": "Watch student videos, leave video feedback, and encourage peer responses."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Video Discussion Prompt",
+        "description": "Create video response activities",
+        "template": "Create a video discussion prompt for {grade_level} students to reflect on {topic}"
+      }
+    ]
+  },
+  {
+    "id": "nearpod",
+    "name": "Nearpod",
+    "description": "Interactive presentation platform with real-time student participation and assessment.",
+    "category": "lesson_planning",
+    "url": "https://nearpod.com",
+    "documentation_url": "https://help.nearpod.com",
+    "is_free": true,
+    "tags": ["interactive", "presentation", "assessment", "engagement", "multimedia"],
+    "subject": "all",
+    "grade_level": "all",
+    "steps": [
+      {
+        "title": "Create or Find Lesson",
+        "description": "Build a lesson from scratch or browse thousands of ready-made interactive lessons."
+      },
+      {
+        "title": "Add Interactive Activities",
+        "description": "Include polls, quizzes, virtual field trips, draw-it activities, and collaborative boards."
+      },
+      {
+        "title": "Launch Live or Assign",
+        "description": "Run as a live synchronized lesson or assign as self-paced homework."
+      },
+      {
+        "title": "Monitor and Assess",
+        "description": "See real-time student responses and generate detailed reports."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Interactive Lesson",
+        "description": "Design engaging lessons",
+        "template": "Create an interactive Nearpod lesson on {topic} for {grade_level} with polls and quizzes"
+      }
+    ]
+  },
+  {
+    "id": "huggingface",
+    "name": "HuggingFace Spaces",
+    "description": "Free access to open-source AI models for text generation, image creation, and more educational applications.",
+    "category": "ai_tools",
+    "url": "https://huggingface.co/spaces",
+    "documentation_url": "https://huggingface.co/docs",
+    "is_free": true,
+    "tags": ["ai", "machine learning", "text generation", "image generation", "open source"],
+    "subject": "all",
+    "grade_level": "middle_high",
+    "steps": [
+      {
+        "title": "Browse Spaces",
+        "description": "Explore thousands of free AI models - text generation, image creation, translation, etc."
+      },
+      {
+        "title": "Test Models",
+        "description": "Try different models directly in browser without installation. No account needed for basic use."
+      },
+      {
+        "title": "Use for Education",
+        "description": "Generate examples, create visuals, translate text, or demonstrate AI concepts to students."
+      },
+      {
+        "title": "Share with Students",
+        "description": "Share specific Space links with students for hands-on AI exploration."
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "AI Demonstration",
+        "description": "Use AI for teaching",
+        "template": "Use HuggingFace to demonstrate {ai_concept} for {grade_level} students studying {topic}"
+      }
+    ]
+  }
+]
