@@ -1,5 +1,15 @@
 # B-Learnix AI 🎓
+   TO start the server 
+   # Backend
+cd "d:\Github\B-Learnix AI\b-learnix-ai\backend"
+python production_server.py
 
+# Frontend (in another terminal)
+cd "d:\Github\B-Learnix AI\b-learnix-ai\frontend"
+npm run dev
+
+
+ 
 **Find the Perfect AI Tools for Your Classroom**
 
 B-Learnix AI is a free, open-source platform that helps teachers discover and use AI tools to create engaging learning experiences. Teachers simply describe what they want to create, and the platform recommends relevant AI tools with step-by-step instructions and ready-to-use prompt templates.

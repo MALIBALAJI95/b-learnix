@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowLeft } from 'lucide-react';
+import { Search, ArrowLeft, CheckCircle, AlertCircle, Zap } from 'lucide-react';
 import ToolRecommendations from '../components/ToolRecommendations';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useStore } from '../store/useStore';
@@ -12,6 +12,7 @@ const ResultsPage = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [searchPerformed, setSearchPerformed] = useState(false);
   
   const recommendations = useStore((state) => state.recommendations);
   const setRecommendations = useStore((state) => state.setRecommendations);
@@ -40,6 +41,7 @@ const ResultsPage = () => {
 
     setLoading(true);
     setError(null);
+    setSearchPerformed(true);
     
     try {
       const result = await queryAPI({
@@ -80,71 +82,161 @@ const ResultsPage = () => {
       </div>
 
       <div className="results-container">
-        <div className="search-refinement">
-          <form onSubmit={handleSearch} className="refine-form">
-            <div className="form-group">
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Refine your search..."
-                className="refine-input"
-              />
+        {/* Search Summary Section */}
+        {searchPerformed && (
+          <div className="search-summary">
+            <div className="summary-content">
+              <h1 className="summary-title">Search Results</h1>
+              <div className="search-filters-display">
+                <div className="filter-tag">
+                  <Search size={16} />
+                  <span>"{query}"</span>
+                </div>
+                {subject && (
+                  <div className="filter-tag">
+                    <span className="tag-label">Subject:</span>
+                    <span>{subject}</span>
+                  </div>
+                )}
+                {grade && (
+                  <div className="filter-tag">
+                    <span className="tag-label">Grade:</span>
+                    <span>{grade}</span>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="form-group">
-              <select
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="refine-select"
-              >
-                <option value="">All Subjects</option>
-                <option value="Math">Math</option>
-                <option value="Science">Science</option>
-                <option value="English">English</option>
-                <option value="History">History</option>
-                <option value="Geography">Geography</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <select
-                value={grade}
-                onChange={(e) => setGrade(e.target.value)}
-                className="refine-select"
-              >
-                <option value="">All Grades</option>
-                <option value="Elementary">Elementary</option>
-                <option value="Middle">Middle School</option>
-                <option value="High">High School</option>
-              </select>
-            </div>
-            <button type="submit" className="refine-button" disabled={loading}>
-              <Search size={18} />
-              {loading ? 'Searching...' : 'Search'}
-            </button>
-          </form>
-        </div>
-
-        {loading && <LoadingSpinner />}
-
-        {error && (
-          <div className="error-message">
-            <p>{error}</p>
           </div>
         )}
 
-        {!loading && recommendations.length > 0 && (
+        {/* Search Refinement Form */}
+        <div className="search-refinement">
+          <h3 className="refinement-title">Refine Your Search</h3>
+          <form onSubmit={handleSearch} className="refine-form">
+            <div className="refine-grid">
+              <div className="form-group">
+                <label htmlFor="main-search">What are you looking for?</label>
+                <input
+                  id="main-search"
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="e.g., AI tools for essay writing, Math tutoring..."
+                  className="refine-input"
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="subject-filter">Subject</label>
+                <select
+                  id="subject-filter"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="refine-select"
+                >
+                  <option value="">All Subjects</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Engineering">Engineering</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="grade-filter">Grade Level</label>
+                <select
+                  id="grade-filter"
+                  value={grade}
+                  onChange={(e) => setGrade(e.target.value)}
+                  className="refine-select"
+                >
+                  <option value="">All Grades</option>
+                  <option value="Pre-K">Pre-K</option>
+                  <option value="Elementary">Elementary</option>
+                  <option value="Middle School">Middle School</option>
+                  <option value="High School">High School</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Graduate">Graduate</option>
+                </select>
+              </div>
+              <button type="submit" className="refine-button" disabled={loading}>
+                <Search size={18} />
+                <span>{loading ? 'Searching...' : 'Search'}</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Loading State */}
+        {loading && (
+          <div className="loading-section">
+            <LoadingSpinner />
+            <p className="loading-text">Finding the best AI tools for you...</p>
+          </div>
+        )}
+
+        {/* Error State */}
+        {error && !loading && (
+          <div className="error-section">
+            <AlertCircle size={48} />
+            <h3>Oops! Something went wrong</h3>
+            <p>{error}</p>
+            <button onClick={() => setError(null)} className="dismiss-error">
+              Try Again
+            </button>
+          </div>
+        )}
+
+        {/* Results Display */}
+        {!loading && !error && recommendations.length > 0 && (
           <div className="results-content">
-            <div className="results-info">
-              <h2>Recommended AI Tools</h2>
-              <p className="results-count">Found {recommendations.length} tools for "{query}"</p>
+            <div className="results-header-section">
+              <div className="results-stats">
+                <div className="stat-item">
+                  <Zap size={24} />
+                  <div className="stat-info">
+                    <span className="stat-number">{recommendations.length}</span>
+                    <span className="stat-label">Tools Found</span>
+                  </div>
+                </div>
+                <div className="stat-item">
+                  <CheckCircle size={24} />
+                  <div className="stat-info">
+                    <span className="stat-number">100%</span>
+                    <span className="stat-label">Best Matched</span>
+                  </div>
+                </div>
+              </div>
+              <p className="results-description">
+                Curated AI tools designed specifically for teachers and educational institutions
+              </p>
             </div>
             <ToolRecommendations tools={recommendations} />
           </div>
         )}
 
-        {!loading && recommendations.length === 0 && !error && (
-          <div className="no-results">
-            <p>No results found. Try refining your search or try a different query.</p>
+        {/* No Results State */}
+        {!loading && !error && searchPerformed && recommendations.length === 0 && (
+          <div className="no-results-section">
+            <div className="no-results-icon">📚</div>
+            <h3>No Results Found</h3>
+            <p>We couldn't find AI tools matching your search criteria.</p>
+            <p className="no-results-suggestion">Try refining your search with different keywords or filter options.</p>
+            <button onClick={() => setQuery('')} className="reset-button">
+              Clear Search
+            </button>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && !searchPerformed && (
+          <div className="empty-state-section">
+            <div className="empty-state-icon">🔍</div>
+            <h3>Start Your Search</h3>
+            <p>Use the search form above to find AI tools tailored for your teaching needs.</p>
           </div>
         )}
       </div>
