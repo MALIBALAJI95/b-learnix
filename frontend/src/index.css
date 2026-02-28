@@ -4,8 +4,46 @@
   box-sizing: border-box;
 }
 
-:root {
-  /* Natural solid colors - medium dark theme */
+/* Light Theme */
+[data-theme="light"] {
+  /* Primary colors - natural green */
+  --primary: #5a8a5e;
+  --primary-dark: #4a7050;
+  --primary-light: #7aa87d;
+  --secondary: #9d7652;
+  --secondary-dark: #7e5f42;
+  --accent: #7a8f72;
+  --accent-dark: #627259;
+  --accent-light: #95a98e;
+  --success: #6b8e67;
+  --danger: #c05c4e;
+  --warning: #b89360;
+  --info: #628bb8;
+  
+  /* Light backgrounds */
+  --bg-primary: #f5f7f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8ede8;
+  
+  /* Text colors for light theme */
+  --text-primary: #1f2d1f;
+  --text-secondary: #4a5a4a;
+  --text-tertiary: #6b7b6b;
+  --text-white: #ffffff;
+  
+  /* Border and shadows for light theme */
+  --border: #d0ddd0;
+  --border-light: #e0ebe0;
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  --shadow-xxl: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  /* Primary colors - natural green */
   --primary: #6b8e6f;
   --primary-dark: #556f59;
   --primary-light: #88a88c;
@@ -19,18 +57,18 @@
   --warning: #c9a67a;
   --info: #7a94a8;
   
-  /* Medium dark backgrounds */
+  /* Dark backgrounds */
   --bg-primary: #2a3f54;
   --bg-secondary: #34495e;
   --bg-tertiary: #3d5a80;
   
-  /* Text colors */
+  /* Text colors for dark theme */
   --text-primary: #e8e8e8;
   --text-secondary: #b8b8b8;
   --text-tertiary: #8b8b8b;
   --text-white: #ffffff;
   
-  /* Border and shadows */
+  /* Border and shadows for dark theme */
   --border: #4a5f7a;
   --border-light: #5a7294;
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
@@ -51,12 +89,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* Solid natural background */
-  background: #2a3f54;
+  /* Use CSS variable for theme-aware background */
+  background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
   min-height: 100vh;
   position: relative;
+  
+  /* Smooth transition when switching themes */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @keyframes gradientShift {
@@ -102,22 +143,22 @@ body {
   100% { background-position: 200% 200%; }
 }
 
-/* Custom scrollbar with gradient */
+/* Custom scrollbar - theme aware */
 ::-webkit-scrollbar {
   width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f3042;
+  background: var(--bg-tertiary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #6b8e6f;
+  background: var(--primary);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #88a88c;
+  background: var(--primary-light);
 }
 
 /* Smooth scrolling */

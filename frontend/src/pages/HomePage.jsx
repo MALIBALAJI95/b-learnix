@@ -10,38 +10,32 @@ const HomePage = () => {
     {
       title: 'Create engaging math worksheets',
       subject: 'Math',
-      grade: 'Elementary',
-      icon: '🧮'
+      grade: 'Elementary'
     },
     {
       title: 'Design interactive science quizzes',
       subject: 'Science',
-      grade: 'Middle',
-      icon: '🔬'
+      grade: 'Middle'
     },
     {
       title: 'Make history presentations fun',
       subject: 'History',
-      grade: 'High',
-      icon: '📚'
+      grade: 'High'
     },
     {
       title: 'Teach creative writing with AI',
       subject: 'English',
-      grade: 'High',
-      icon: '✍️'
+      grade: 'High'
     },
     {
       title: 'Build coding lessons for students',
       subject: 'Computer Science',
-      grade: 'Middle',
-      icon: '💻'
+      grade: 'Middle'
     },
     {
       title: 'Create art project tutorials',
       subject: 'Art',
-      grade: 'Elementary',
-      icon: '🎨'
+      grade: 'Elementary'
     }
   ];
 
@@ -98,7 +92,7 @@ const HomePage = () => {
   return (
     <div className="home-page">
       <div className="hero-section">
-        <h1 className="hero-title">🍎 Find the Perfect AI Tools for Your Classroom</h1>
+        <h1 className="hero-title">Find the Perfect AI Tools for Your Classroom</h1>
         <p className="hero-subtitle">
           Tell us what you want to create, and we'll recommend AI tools with step-by-step instructions and ready-to-use prompts. Designed by teachers, for teachers.
         </p>
@@ -119,7 +113,7 @@ const HomePage = () => {
       </div>
 
       <div className="examples-section">
-        <h2 className="examples-title">✨ Try These Popular Searches</h2>
+        <h2 className="examples-title">Try These Popular Searches</h2>
         <div className="examples-grid">
           {exampleQueries.map((example, index) => (
             <button
@@ -127,7 +121,6 @@ const HomePage = () => {
               className="example-card"
               onClick={() => handleExampleClick(example.title, example.subject, example.grade)}
             >
-              <div style={{ fontSize: '32px', marginBottom: '8px' }}>{example.icon}</div>
               <h3>{example.title}</h3>
               <div className="example-tags">
                 <span className="tag subject-tag">{example.subject}</span>
@@ -139,25 +132,21 @@ const HomePage = () => {
       </div>
 
       <div className="features-section">
-        <h2 className="features-title">🎓 Why Teachers Love B-Learnix AI</h2>
+        <h2 className="features-title">Why Teachers Love B-Learnix AI</h2>
         <div className="features-grid">
           <div className="feature-card">
-            <div className="feature-icon">🎯</div>
             <h3>Personalized Recommendations</h3>
             <p>Get AI tool suggestions based on your grade level and subject. Every recommendation is tailored to your classroom needs.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">📚</div>
             <h3>Step-by-Step Guides</h3>
             <p>Detailed instructions for using each tool in your classroom. No tech experience required!</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">✨</div>
             <h3>Ready-to-Use Prompts</h3>
             <p>Copy and paste prompt templates designed specifically for educators. Save hours of planning time.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">🔓</div>
             <h3>100% Free & Open Source</h3>
             <p>No subscriptions, no hidden costs, no data tracking. Education should be accessible to all.</p>
           </div>
@@ -166,7 +155,7 @@ const HomePage = () => {
 
       {/* Testimonials Section */}
       <div className="testimonials-section">
-        <h2 className="testimonials-title">💬 What Teachers Are Saying</h2>
+        <h2 className="testimonials-title">What Teachers Are Saying</h2>
         <div className="testimonials-grid">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="testimonial-card">

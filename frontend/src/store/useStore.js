@@ -1,5 +1,19 @@
 import { create } from 'zustand';
 
+// Get initial theme from localStorage or default to 'dark'
+const getInitialTheme = () => {
+  if (typeof window !== 'undefined') {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    
+    // Check system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
+    }
+  }
+  return 'dark';
+};
+
 export const useStore = create((set) => ({
   // Search state
   query: '',
@@ -11,6 +25,9 @@ export const useStore = create((set) => ({
   loading: false,
   error: null,
 
+  // Theme state
+  theme: getInitialTheme(),
+
   // Actions
   setQuery: (query) => set({ query }),
   setSubject: (subject) => set({ subject }),
@@ -19,6 +36,18 @@ export const useStore = create((set) => ({
   setRecommendations: (recommendations) => set({ recommendations }),
   setLoading: (loading) => set({ loading }),
   setError: (error) => set({ error }),
+
+  // Theme actions
+  toggleTheme: () => set((state) => {
+    const newTheme = state.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+    return { theme: newTheme };
+  }),
+  
+  setTheme: (theme) => set(() => {
+    localStorage.setItem('theme', theme);
+    return { theme };
+  }),
 
   // Clear all
   clearSearch: () => set({

@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     VECTOR_DIMENSION: int = 384
     
     # LLM Configuration
-    LLM_MODEL: str = "mistralai/Mistral-7B-Instruct-v0.2"
+    LLM_MODEL: str = "microsoft/phi-2"
     LLM_DEVICE: str = "cpu"
     LLM_TEMPERATURE: float = 0.3
     LLM_MAX_TOKENS: int = 512

@@ -110,7 +110,7 @@ AI_TOOLS_KB = [
             {
                 "step_number": 2,
                 "instruction": "Click on a model's space to open interface",
-                "tips": "Try Mistral-7B or FLAN-T5 for best results"
+                "tips": "Try Phi-2 or FLAN-T5 for best results"
             },
             {
                 "step_number": 3,
