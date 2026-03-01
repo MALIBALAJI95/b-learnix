@@ -60,6 +60,48 @@ class ToolRecommendation(BaseModel):
     steps: List[Step] = []
     prompt_templates: List[PromptTemplate] = []
 
+
+class LessonPlanSection(BaseModel):
+    title: str
+    duration: str
+    objectives: List[str] = []
+    hook: str
+    main_activity: str
+    closure: str
+    homework: str
+
+
+class ToolWorkflowItem(BaseModel):
+    tool_name: str
+    use_case: str
+    worksheet_prompt: str
+
+
+class AssessmentSection(BaseModel):
+    format: str
+    instructions: str
+    success_criteria: List[str] = []
+
+
+class RubricCriterion(BaseModel):
+    criterion: str
+    excellent: str
+    proficient: str
+    developing: str
+
+
+class RubricSection(BaseModel):
+    criteria: List[RubricCriterion] = []
+
+
+class LessonCopilotResponse(BaseModel):
+    summary: str
+    lesson_plan: LessonPlanSection
+    tool_workflow: List[ToolWorkflowItem] = []
+    activity_ideas: List[str] = []
+    assessment: AssessmentSection
+    rubric: RubricSection
+
 # Query Models
 class QueryRequest(BaseModel):
     query: str = Field(..., min_length=5, max_length=500, description="Teacher's question")
@@ -78,6 +120,7 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     query: str
     recommendations: List[ToolRecommendation]
+    lesson_copilot: Optional[LessonCopilotResponse] = None
     processing_time: float
     timestamp: datetime
     
@@ -86,6 +129,7 @@ class QueryResponse(BaseModel):
             "example": {
                 "query": "Create a science worksheet",
                 "recommendations": [],
+                "lesson_copilot": None,
                 "processing_time": 1.23,
                 "timestamp": "2024-01-01T00:00:00"
             }

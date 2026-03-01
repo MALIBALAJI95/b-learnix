@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from app.models.schemas import QueryRequest, QueryResponse, ToolRecommendation
+from app.models.schemas import QueryRequest, QueryResponse, ToolRecommendation, LessonCopilotResponse
 from app.services.rag_service import rag_service
 from datetime import datetime
 import time
@@ -34,6 +34,7 @@ async def process_query(request: QueryRequest):
         response = QueryResponse(
             query=result["query"],
             recommendations=recommendations,
+            lesson_copilot=LessonCopilotResponse(**result["lesson_copilot"]) if result.get("lesson_copilot") else None,
             processing_time=result["processing_time"],
             timestamp=datetime.utcnow()
         )

@@ -22,6 +22,7 @@ export const useStore = create((set) => ({
   
   // Results state
   recommendations: [],
+  lessonCopilot: null,
   loading: false,
   error: null,
 
@@ -34,6 +35,7 @@ export const useStore = create((set) => ({
   setGrade: (grade) => set({ grade }),
   
   setRecommendations: (recommendations) => set({ recommendations }),
+  setLessonCopilot: (lessonCopilot) => set({ lessonCopilot }),
   setLoading: (loading) => set({ loading }),
   setError: (error) => set({ error }),
 
@@ -55,6 +57,7 @@ export const useStore = create((set) => ({
     subject: '',
     grade: '',
     recommendations: [],
+    lessonCopilot: null,
     error: null
   }),
 

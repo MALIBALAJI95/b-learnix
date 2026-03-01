@@ -10,17 +10,17 @@ npm run dev
 
 
  
-**Find the Perfect AI Tools for Your Classroom**
+**AI Lesson Co-Pilot for Teachers**
 
-B-Learnix AI is a free, open-source platform that helps teachers discover and use AI tools to create engaging learning experiences. Teachers simply describe what they want to create, and the platform recommends relevant AI tools with step-by-step instructions and ready-to-use prompt templates.
+B-Learnix AI is a free, open-source platform that helps teachers move from idea to classroom execution faster. Teachers describe what they want to teach, and the platform returns a complete workflow: lesson plan, recommended tools, worksheet prompts, activity ideas, assessment format, and rubric snapshot.
 
 ## ✨ Key Features
 
+- 🧭 **Lesson Workflow Output** - Get lesson plan + tools + activities + assessment + rubric in one response
 - 🎯 **Personalized Recommendations** - Get AI tool suggestions based on grade level and subject
-- 📚 **Step-by-Step Guides** - Detailed instructions for using each tool in your classroom
-- ✨ **Ready-to-Use Prompts** - Copy and paste prompt templates designed for educators
+- ✨ **Worksheet-Ready Prompts** - Copy and paste prompts designed for educators
 - 🔓 **100% Free & Open Source** - No subscriptions, no hidden costs, no data tracking
-- 🤖 **Open-Source LLM** - Uses Mistral 7B for all recommendations (no OpenAI)
+- 🤖 **Open-Source LLM** - Uses Phi-2 for recommendations (no OpenAI)
 - 🔍 **Semantic Search** - Intelligent tool discovery using vector embeddings
 
 ## 🏗️ Architecture
@@ -36,7 +36,7 @@ Teacher Query → Embedding → Vector Search → LLM Context → Structured Res
 **Backend:**
 - FastAPI 0.109.0 - High-performance web framework
 - Qdrant 1.7.0 - Vector database for semantic search
-- Mistral 7B - Open-source LLM for recommendations
+- Phi-2 - Open-source LLM for recommendations
 - Sentence Transformers - Semantic embeddings (all-MiniLM-L6-v2)
 
 **Frontend:**

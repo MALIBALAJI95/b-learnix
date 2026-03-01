@@ -40,10 +40,10 @@ const HomePage = () => {
   ];
 
   const stats = [
-    { number: '10+', label: 'AI Tools' },
-    { number: '100%', label: 'Free' },
-    { number: '∞', label: 'Possibilities' },
-    { number: '24/7', label: 'Available' }
+    { number: '1', label: 'Lesson Workflow' },
+    { number: '5', label: 'Outputs Per Query' },
+    { number: '10+', label: 'Teacher Tools' },
+    { number: '24/7', label: 'Co-Pilot Support' }
   ];
 
   const testimonials = [
@@ -92,9 +92,9 @@ const HomePage = () => {
   return (
     <div className="home-page">
       <div className="hero-section">
-        <h1 className="hero-title">Find the Perfect AI Tools for Your Classroom</h1>
+        <h1 className="hero-title">Plan Better Lessons with Your AI Co-Pilot</h1>
         <p className="hero-subtitle">
-          Tell us what you want to create, and we'll recommend AI tools with step-by-step instructions and ready-to-use prompts. Designed by teachers, for teachers.
+          Turn one teaching request into a full classroom workflow: lesson plan, tool + worksheet prompt, activity ideas, assessment format, and rubric snapshot.
         </p>
       </div>
 
@@ -113,7 +113,7 @@ const HomePage = () => {
       </div>
 
       <div className="examples-section">
-        <h2 className="examples-title">Try These Popular Searches</h2>
+        <h2 className="examples-title">Try These Lesson Briefs</h2>
         <div className="examples-grid">
           {exampleQueries.map((example, index) => (
             <button
@@ -132,23 +132,23 @@ const HomePage = () => {
       </div>
 
       <div className="features-section">
-        <h2 className="features-title">Why Teachers Love B-Learnix AI</h2>
+        <h2 className="features-title">Why Teachers Love the Co-Pilot Workflow</h2>
         <div className="features-grid">
           <div className="feature-card">
-            <h3>Personalized Recommendations</h3>
-            <p>Get AI tool suggestions based on your grade level and subject. Every recommendation is tailored to your classroom needs.</p>
+            <h3>Full Lesson Plan Generation</h3>
+            <p>Get a classroom-ready lesson structure with objectives, hook, activity, closure, and homework from one prompt.</p>
           </div>
           <div className="feature-card">
-            <h3>Step-by-Step Guides</h3>
-            <p>Detailed instructions for using each tool in your classroom. No tech experience required!</p>
+            <h3>Tool + Worksheet Workflow</h3>
+            <p>Pair each recommended tool with practical worksheet prompts teachers can use immediately.</p>
           </div>
           <div className="feature-card">
-            <h3>Ready-to-Use Prompts</h3>
-            <p>Copy and paste prompt templates designed specifically for educators. Save hours of planning time.</p>
+            <h3>Assessment + Rubric Built In</h3>
+            <p>Generate a quick assessment format and rubric snapshot so instruction and evaluation stay aligned.</p>
           </div>
           <div className="feature-card">
-            <h3>100% Free & Open Source</h3>
-            <p>No subscriptions, no hidden costs, no data tracking. Education should be accessible to all.</p>
+            <h3>Activity Ideas on Demand</h3>
+            <p>Get engaging activity suggestions to move from planning into classroom execution faster.</p>
           </div>
         </div>
       </div>

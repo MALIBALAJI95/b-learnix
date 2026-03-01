@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowLeft, CheckCircle, AlertCircle, Zap } from 'lucide-react';
+import { Search, ArrowLeft, CheckCircle, AlertCircle, Zap, ClipboardList, Lightbulb, GraduationCap, FileText } from 'lucide-react';
 import ToolRecommendations from '../components/ToolRecommendations';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useStore } from '../store/useStore';
@@ -16,6 +16,8 @@ const ResultsPage = () => {
   
   const recommendations = useStore((state) => state.recommendations);
   const setRecommendations = useStore((state) => state.setRecommendations);
+  const lessonCopilot = useStore((state) => state.lessonCopilot);
+  const setLessonCopilot = useStore((state) => state.setLessonCopilot);
   const query = useStore((state) => state.query);
   const setQuery = useStore((state) => state.setQuery);
   const subject = useStore((state) => state.subject);
@@ -52,10 +54,13 @@ const ResultsPage = () => {
 
       if (result.success) {
         setRecommendations(result.data.recommendations);
+        setLessonCopilot(result.data.lesson_copilot || null);
       } else {
+        setLessonCopilot(null);
         setError(result.error || 'Failed to fetch recommendations');
       }
     } catch (err) {
+      setLessonCopilot(null);
       setError('An error occurred while fetching recommendations');
       console.error(err);
     } finally {
@@ -206,14 +211,91 @@ const ResultsPage = () => {
                   <CheckCircle size={24} />
                   <div className="stat-info">
                     <span className="stat-number">100%</span>
-                    <span className="stat-label">Best Matched</span>
+                    <span className="stat-label">Classroom Ready</span>
                   </div>
                 </div>
               </div>
               <p className="results-description">
-                Curated AI tools designed specifically for teachers and educational institutions
+                Workflow-ready output for teachers: lesson plan, tools, activities, assessment, and rubric.
               </p>
             </div>
+
+            {lessonCopilot && (
+              <section className="copilot-section">
+                <div className="copilot-header">
+                  <h2>
+                    <ClipboardList size={24} />
+                    AI Lesson Co-Pilot
+                  </h2>
+                  <p>{lessonCopilot.summary}</p>
+                </div>
+
+                <div className="copilot-grid">
+                  <article className="copilot-card">
+                    <h3><GraduationCap size={18} /> Lesson Plan</h3>
+                    <p className="copilot-title">{lessonCopilot.lesson_plan?.title}</p>
+                    <p className="copilot-meta">Duration: {lessonCopilot.lesson_plan?.duration}</p>
+                    <ul>
+                      {(lessonCopilot.lesson_plan?.objectives || []).map((objective, index) => (
+                        <li key={`objective-${index}`}>{objective}</li>
+                      ))}
+                    </ul>
+                    <p><strong>Hook:</strong> {lessonCopilot.lesson_plan?.hook}</p>
+                    <p><strong>Main Activity:</strong> {lessonCopilot.lesson_plan?.main_activity}</p>
+                    <p><strong>Closure:</strong> {lessonCopilot.lesson_plan?.closure}</p>
+                    <p><strong>Homework:</strong> {lessonCopilot.lesson_plan?.homework}</p>
+                  </article>
+
+                  <article className="copilot-card">
+                    <h3><Lightbulb size={18} /> Activity Ideas</h3>
+                    <ul>
+                      {(lessonCopilot.activity_ideas || []).map((idea, index) => (
+                        <li key={`idea-${index}`}>{idea}</li>
+                      ))}
+                    </ul>
+                  </article>
+
+                  <article className="copilot-card">
+                    <h3><FileText size={18} /> Assessment Format</h3>
+                    <p><strong>Format:</strong> {lessonCopilot.assessment?.format}</p>
+                    <p>{lessonCopilot.assessment?.instructions}</p>
+                    <ul>
+                      {(lessonCopilot.assessment?.success_criteria || []).map((criterion, index) => (
+                        <li key={`criteria-${index}`}>{criterion}</li>
+                      ))}
+                    </ul>
+                  </article>
+
+                  <article className="copilot-card">
+                    <h3><CheckCircle size={18} /> Rubric Snapshot</h3>
+                    <div className="rubric-list">
+                      {(lessonCopilot.rubric?.criteria || []).map((item, index) => (
+                        <div key={`rubric-${index}`} className="rubric-item">
+                          <h4>{item.criterion}</h4>
+                          <p><strong>Excellent:</strong> {item.excellent}</p>
+                          <p><strong>Proficient:</strong> {item.proficient}</p>
+                          <p><strong>Developing:</strong> {item.developing}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                </div>
+
+                <article className="copilot-card workflow-card">
+                  <h3><Zap size={18} /> Tool + Worksheet Workflow</h3>
+                  <div className="workflow-list">
+                    {(lessonCopilot.tool_workflow || []).map((workflow, index) => (
+                      <div key={`workflow-${index}`} className="workflow-item">
+                        <h4>{workflow.tool_name}</h4>
+                        <p>{workflow.use_case}</p>
+                        <pre>{workflow.worksheet_prompt}</pre>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </section>
+            )}
+
             <ToolRecommendations tools={recommendations} />
           </div>
         )}

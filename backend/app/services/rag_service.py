@@ -85,6 +85,13 @@ class RAGService:
             
             # Step 5: Structure recommendations
             recommendations = self._build_recommendations(search_results)
+            lesson_copilot = self._build_lesson_copilot(
+                query=query,
+                recommendations=recommendations,
+                subject=subject,
+                grade_level=grade_level,
+                llm_response=llm_response
+            )
             
             processing_time = time.time() - start_time
             
@@ -93,6 +100,7 @@ class RAGService:
             return {
                 "query": query,
                 "recommendations": recommendations,
+                "lesson_copilot": lesson_copilot,
                 "llm_context": llm_response,
                 "processing_time": processing_time
             }
@@ -172,6 +180,115 @@ Keep the language simple and teacher-friendly. No technical jargon."""
             recommendations.append(recommendation)
         
         return recommendations
+
+    def _build_lesson_copilot(
+        self,
+        query: str,
+        recommendations: List[Dict[str, Any]],
+        subject: Optional[str],
+        grade_level: Optional[str],
+        llm_response: Optional[str]
+    ) -> Dict[str, Any]:
+        """Build workflow-focused teacher co-pilot output from query + recommended tools."""
+        subject_label = subject or "General"
+        grade_label = grade_level or "Mixed Levels"
+
+        top_tools = [rec.get("tool", {}).get("name", "AI Tool") for rec in recommendations[:3]]
+        primary_tool = top_tools[0] if top_tools else "your selected AI tool"
+
+        summary_text = (
+            llm_response.strip()[:280] if llm_response else ""
+        )
+        if not summary_text:
+            summary_text = (
+                f"Build a complete {subject_label} lesson flow for {grade_label} using {primary_tool}. "
+                "Start with engagement, guide practice with AI support, and close with a quick assessment."
+            )
+
+        objectives = [
+            f"Students explain key ideas related to: {query}",
+            "Students apply concepts through a guided classroom activity",
+            "Students demonstrate understanding through a short assessment"
+        ]
+
+        activity_ideas = [
+            "Think-Pair-Share using an AI-generated scenario",
+            "Small-group challenge where students improve an AI draft",
+            "Exit ticket with one concept check and one reflection prompt"
+        ]
+
+        tool_workflow = []
+        for rec in recommendations[:3]:
+            tool = rec.get("tool", {})
+            tool_name = tool.get("name", "AI Tool")
+            category = tool.get("category", "lesson_support")
+            worksheet_prompt = (
+                f"Create a classroom-ready worksheet for {grade_label} {subject_label} on '{query}'. "
+                "Include 5 warm-up questions, 5 guided practice questions, and 1 challenge task with answer key."
+            )
+            tool_workflow.append({
+                "tool_name": tool_name,
+                "use_case": f"Use for {category.replace('_', ' ')} in this lesson.",
+                "worksheet_prompt": worksheet_prompt
+            })
+
+        if not tool_workflow:
+            tool_workflow.append({
+                "tool_name": primary_tool,
+                "use_case": "Use to generate lesson resources and differentiated tasks.",
+                "worksheet_prompt": (
+                    f"Generate a differentiated worksheet for {grade_label} {subject_label} about '{query}' "
+                    "with beginner, standard, and advanced levels."
+                )
+            })
+
+        return {
+            "summary": summary_text,
+            "lesson_plan": {
+                "title": f"{subject_label} Lesson Co-Pilot Plan",
+                "duration": "45 minutes",
+                "objectives": objectives,
+                "hook": "Start with a real-world question or short AI-generated scenario.",
+                "main_activity": (
+                    f"Students complete guided practice using {primary_tool} outputs, then discuss and revise in pairs."
+                ),
+                "closure": "Run a 3-question recap and collect one takeaway from each student.",
+                "homework": "Assign a short extension task with one AI-assisted and one independent question."
+            },
+            "tool_workflow": tool_workflow,
+            "activity_ideas": activity_ideas,
+            "assessment": {
+                "format": "Quick formative check (exit ticket + mini rubric)",
+                "instructions": "Assess concept accuracy, explanation clarity, and application in one short response.",
+                "success_criteria": [
+                    "Correct use of key concept",
+                    "Clear reasoning in student response",
+                    "Practical application to task"
+                ]
+            },
+            "rubric": {
+                "criteria": [
+                    {
+                        "criterion": "Concept Understanding",
+                        "excellent": "Explains concept accurately with strong detail",
+                        "proficient": "Explains concept correctly with minor gaps",
+                        "developing": "Explanation is incomplete or partly incorrect"
+                    },
+                    {
+                        "criterion": "Application",
+                        "excellent": "Applies concept correctly in new context",
+                        "proficient": "Applies concept in familiar context",
+                        "developing": "Needs guidance to apply concept"
+                    },
+                    {
+                        "criterion": "Communication",
+                        "excellent": "Response is clear, organized, and specific",
+                        "proficient": "Response is understandable but could be clearer",
+                        "developing": "Response lacks clarity or structure"
+                    }
+                ]
+            }
+        }
 
 # Singleton instance
 rag_service = RAGService()

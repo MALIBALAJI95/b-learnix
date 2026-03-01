@@ -14,7 +14,7 @@ function Header() {
           <BookOpen size={32} />
           <div>
             <h1>B-Learnix AI</h1>
-            <p className="tagline">AI Tool Navigator for Teachers</p>
+            <p className="tagline">AI Lesson Co-Pilot for Teachers</p>
           </div>
         </Link>
         
