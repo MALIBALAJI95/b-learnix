@@ -89,43 +89,104 @@ class HealthResponse(BaseModel):
 # Helper functions
 def search_tools(query: str, subject: Optional[str] = None, grade_level: Optional[str] = None) -> List[Dict]:
     """
-    Search tools using keyword matching and filters
+    Search tools using intelligent keyword matching, comprehensive synonyms, and free-tool prioritization.
+    Automatically suggests appropriate FREE tools for teacher queries.
     """
-    query_lower = query.lower()
+    # Comprehensive teacher abbreviations and synonyms mapping
+    query_synonyms = {
+        'ppt': ['presentation', 'powerpoint', 'slides', 'slideshow'],
+        'doc': ['document', 'writing', 'essay', 'text'],
+        'vid': ['video', 'video lesson', 'film', 'movie'],
+        'quiz': ['test', 'assessment', 'evaluation', 'exam'],
+        'collab': ['collaborate', 'collaboration', 'group', 'cooperative', 'teamwork'],
+        'ws': ['worksheet', 'worksheet', 'handout', 'practice'],
+        'rubric': ['grading', 'scoring', 'evaluation', 'assessment', 'criteria'],
+        'hw': ['homework', 'assignment', 'work'],
+        'lms': ['learning management', 'classroom management', 'platform'],
+        'content': ['material', 'resource', 'lesson', 'activity'],
+        'engage': ['engagement', 'interactive', 'gamification', 'game'],
+        'discuss': ['discussion', 'debate', 'conversation', 'collaboration'],
+        'brain': ['brainstorm', 'brainstorming', 'ideate', 'ideas'],
+        'share': ['sharing', 'collaboration', 'group', 'share resource'],
+        'comment': ['feedback', 'annotation', 'review', 'comment'],
+        'tutor': ['tutoring', 'help', 'support', 'guidance', 'ai assistant'],
+        'org': ['organize', 'organization', 'management', 'planning'],
+        'visual': ['design', 'graphic', 'infographic', 'visual', 'image'],
+        'write': ['writing', 'essay', 'composition', 'document'],
+        'grade': ['grading', 'assessment', 'marking', 'evaluation'],
+        'track': ['tracking', 'progress', 'analytics', 'data'],
+        'record': ['recording', 'video', 'audio', 'capture'],
+        'board': ['whiteboard', 'canvas', 'bulletin', 'collaboration'],
+    }
+    
+    # Expand query with synonyms
+    query_expanded = query.lower()
+    for abbrev, synonyms in query_synonyms.items():
+        if abbrev in query_expanded:
+            query_expanded += ' ' + ' '.join(synonyms)
+    
+    query_lower = query_expanded
+    query_words = set(query_lower.split())
     results = []
     
     for tool in TOOLS_DB:
         score = 0
+        is_free = tool.get('is_free', False)
         
         # Keyword matching in name, description, tags, category
-        if any(word in tool['name'].lower() for word in query_lower.split()):
-            score += 3
-        if any(word in tool['description'].lower() for word in query_lower.split()):
-            score += 2
-        if any(word in ' '.join(tool['tags']).lower() for word in query_lower.split()):
-            score += 2
-        if any(word in tool['category'].lower() for word in query_lower.split()):
-            score += 1
+        name_matches = sum(5 for word in query_words if word in tool['name'].lower())
+        desc_matches = sum(3 for word in query_words if word in tool['description'].lower())
+        tag_matches = sum(4 for word in query_words if any(word in tag.lower() for tag in tool['tags']))
+        cat_matches = sum(2 for word in query_words if word in tool['category'].lower())
+        
+        score = name_matches + desc_matches + tag_matches + cat_matches
             
-        # Category-specific matching
-        if 'quiz' in query_lower or 'test' in query_lower or 'assessment' in query_lower:
+        # Only give free tool bonus if there's actual relevance (score must be > 0 already)
+        if is_free and score > 0:
+            score += 2
+            
+        # Category-specific matching - ONLY boost if highly relevant
+        if 'quiz' in query_lower or 'test' in query_lower or 'assessment' in query_lower or 'evaluation' in query_lower or 'exam' in query_lower:
             if tool['category'] == 'quiz_creation':
-                score += 5
+                score += 10
+                
         if 'lesson' in query_lower or 'plan' in query_lower:
             if tool['category'] == 'lesson_planning':
-                score += 5
-        if 'video' in query_lower:
+                score += 10
+                
+        if 'video' in query_lower or 'film' in query_lower or 'movie' in query_lower or 'recording' in query_lower:
             if tool['category'] == 'video_lessons':
-                score += 5
-        if 'collaborate' in query_lower or 'discussion' in query_lower:
+                score += 10
+                
+        if 'collaborate' in query_lower or 'discussion' in query_lower or 'group' in query_lower or 'teamwork' in query_lower or 'brainstorm' in query_lower:
             if tool['category'] == 'collaboration':
-                score += 5
-        if 'worksheet' in query_lower or 'design' in query_lower or 'graphic' in query_lower:
+                score += 10
+                
+        if 'worksheet' in query_lower or 'design' in query_lower or 'graphic' in query_lower or 'presentation' in query_lower or 'powerpoint' in query_lower or 'slides' in query_lower or 'visual' in query_lower or 'infographic' in query_lower:
             if 'canva' in tool['id']:
-                score += 5
-        if 'ai' in query_lower or 'chatgpt' in query_lower or 'artificial intelligence' in query_lower:
-            if 'ai' in tool['tags']:
-                score += 5
+                score += 12
+                
+        if 'ai' in query_lower or 'chatgpt' in query_lower or 'artificial intelligence' in query_lower or 'tutor' in query_lower or 'tutoring' in query_lower or 'assistant' in query_lower:
+            if 'ai' in tool['tags'] or 'ai' in tool['category']:
+                score += 10
+                
+        if 'classroom' in query_lower or 'management' in query_lower or 'organize' in query_lower or 'lms' in query_lower:
+            if tool['category'] == 'classroom_management':
+                score += 10
+            
+        # Subject filter
+        if subject and tool['subject'] != 'all':
+            if subject.lower() != tool['subject'].lower():
+                continue
+                
+        # Grade level filter
+        if grade_level and tool['grade_level'] != 'all':
+            if grade_level.lower() not in tool['grade_level'].lower():
+                continue
+        
+        # STRICT THRESHOLD - only include tools with meaningful relevance
+        if score >= 8:
+            results.append({**tool, 'score': score})
                 
         # Subject filter
         if subject and tool['subject'] != 'all':

@@ -2,12 +2,12 @@
   {
     "id": "canva_edu",
     "name": "Canva (Education Plan)",
-    "description": "Free graphic design tool for creating worksheets, presentations, and posters. Perfect for creating visual learning materials and engaging classroom content.",
+    "description": "Free graphic design tool for creating presentations, PowerPoint alternatives, worksheets, and posters. Perfect for creating visual learning materials and engaging classroom content.",
     "category": "lesson_planning",
     "url": "https://www.canva.com/education/",
     "documentation_url": "https://www.canva.com/learn/",
     "is_free": true,
-    "tags": ["design", "worksheets", "presentations", "graphics", "visual learning"],
+    "tags": ["design", "worksheets", "presentations", "graphics", "visual learning", "ppt", "powerpoint", "slides", "slideshow", "free"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -49,7 +49,7 @@
     "url": "https://quizizz.com",
     "documentation_url": "https://support.quizizz.com",
     "is_free": true,
-    "tags": ["quiz", "assessment", "gamification", "homework", "real-time", "engagement"],
+    "tags": ["quiz", "assessment", "gamification", "homework", "real-time", "engagement", "test", "evaluation", "interactive", "free", "game"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -86,7 +86,7 @@
     "url": "https://kahoot.com",
     "documentation_url": "https://support.kahoot.com",
     "is_free": true,
-    "tags": ["quiz", "games", "engagement", "assessment", "classroom"],
+    "tags": ["quiz", "games", "engagement", "assessment", "classroom", "interactive", "test", "evaluation", "fun", "free"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -123,7 +123,7 @@
     "url": "https://chat.openai.com",
     "documentation_url": "https://help.openai.com/en/",
     "is_free": true,
-    "tags": ["ai", "lesson planning", "content generation", "writing", "ideas"],
+    "tags": ["ai", "lesson planning", "content generation", "writing", "ideas", "tutor", "assistant", "homework help", "free", "brainstorm", "lesson design"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -165,7 +165,7 @@
     "url": "https://classroom.google.com",
     "documentation_url": "https://support.google.com/edu/classroom",
     "is_free": true,
-    "tags": ["lms", "assignments", "grading", "communication", "organization"],
+    "tags": ["lms", "assignments", "grading", "communication", "organization", "management", "homework", "discussion", "organize", "free"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -202,7 +202,7 @@
     "url": "https://padlet.com",
     "documentation_url": "https://padlet.help",
     "is_free": true,
-    "tags": ["collaboration", "brainstorming", "sharing", "interactive", "multimedia"],
+    "tags": ["collaboration", "brainstorming", "sharing", "interactive", "multimedia", "group", "discussion", "engagement", "free", "teamwork"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -239,7 +239,7 @@
     "url": "https://edpuzzle.com",
     "documentation_url": "https://support.edpuzzle.com",
     "is_free": true,
-    "tags": ["video", "interactive", "assessment", "flipped classroom", "engagement"],
+    "tags": ["video", "interactive", "assessment", "flipped classroom", "engagement", "content", "lesson", "recording", "free", "activity"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -276,7 +276,7 @@
     "url": "https://info.flip.com",
     "documentation_url": "https://help.flip.com",
     "is_free": true,
-    "tags": ["video", "discussion", "student voice", "engagement", "reflection"],
+    "tags": ["video", "discussion", "student voice", "engagement", "reflection", "collaboration", "group", "interaction", "free", "recording"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -313,7 +313,7 @@
     "url": "https://nearpod.com",
     "documentation_url": "https://help.nearpod.com",
     "is_free": true,
-    "tags": ["interactive", "presentation", "assessment", "engagement", "multimedia"],
+    "tags": ["interactive", "presentation", "assessment", "engagement", "multimedia", "lesson", "slides", "content", "free", "real-time"],
     "subject": "all",
     "grade_level": "all",
     "steps": [
@@ -350,7 +350,7 @@
     "url": "https://huggingface.co/spaces",
     "documentation_url": "https://huggingface.co/docs",
     "is_free": true,
-    "tags": ["ai", "machine learning", "text generation", "image generation", "open source"],
+    "tags": ["ai", "machine learning", "text generation", "image generation", "open source", "tutor", "visual", "creative", "free", "advanced"],
     "subject": "all",
     "grade_level": "middle_high",
     "steps": [
