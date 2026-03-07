@@ -6,19 +6,19 @@ function SearchBar({ onSearch, isLoading }) {
   const [query, setQuery] = useState('')
   const [subject, setSubject] = useState('')
   const [gradeLevel, setGradeLevel] = useState('')
-  const [institutionType, setInstitutionType] = useState('')
+  const [goal, setGoal] = useState('')
   
   // Searchable dropdown states
   const [showSubjectDropdown, setShowSubjectDropdown] = useState(false)
   const [showGradeDropdown, setShowGradeDropdown] = useState(false)
-  const [showInstitutionDropdown, setShowInstitutionDropdown] = useState(false)
+  const [showGoalDropdown, setShowGoalDropdown] = useState(false)
   const [subjectSearch, setSubjectSearch] = useState('')
   const [gradeSearch, setGradeSearch] = useState('')
-  const [institutionSearch, setInstitutionSearch] = useState('')
+  const [goalSearch, setGoalSearch] = useState('')
   
   const subjectRef = useRef(null)
   const gradeRef = useRef(null)
-  const institutionRef = useRef(null)
+  const goalRef = useRef(null)
 
   // Comprehensive subject options
   const subjects = [
@@ -71,23 +71,13 @@ function SearchBar({ onSearch, isLoading }) {
     { value: 'phd', label: 'PhD/Doctorate', icon: '🎓' }
   ]
 
-  // Institution type options
-  const institutionTypes = [
-    { value: '', label: 'All Institutions', icon: '🏫' },
-    { value: 'primary-school', label: 'Primary School', icon: '🏫' },
-    { value: 'middle-school', label: 'Middle School', icon: '🏫' },
-    { value: 'high-school', label: 'High School', icon: '🏫' },
-    { value: 'college', label: 'College', icon: '🎓' },
-    { value: 'university', label: 'University', icon: '🏛️' },
-    { value: 'engineering-college', label: 'Engineering College', icon: '⚙️' },
-    { value: 'medical-college', label: 'Medical College', icon: '🏥' },
-    { value: 'business-school', label: 'Business School', icon: '💼' },
-    { value: 'arts-college', label: 'Arts College', icon: '🎨' },
-    { value: 'technical-institute', label: 'Technical Institute', icon: '🔧' },
-    { value: 'polytechnic', label: 'Polytechnic', icon: '⚙️' },
-    { value: 'academy', label: 'Academy', icon: '📚' },
-    { value: 'training-center', label: 'Training Center', icon: '📖' },
-    { value: 'online-school', label: 'Online School', icon: '💻' }
+  // Teaching goal options
+  const goals = [
+    { value: '', label: 'Goal (Auto)', icon: '🎯' },
+    { value: 'Lesson plan', label: 'Lesson Plan', icon: '🧭' },
+    { value: 'Activity', label: 'Classroom Activity', icon: '⚡' },
+    { value: 'Assessment', label: 'Assessment', icon: '✅' },
+    { value: 'Content', label: 'Content Creation', icon: '📝' }
   ]
 
   // Filter options based on search
@@ -97,8 +87,8 @@ function SearchBar({ onSearch, isLoading }) {
   const filteredGrades = gradeLevels.filter(g => 
     g.label.toLowerCase().includes(gradeSearch.toLowerCase())
   )
-  const filteredInstitutions = institutionTypes.filter(i => 
-    i.label.toLowerCase().includes(institutionSearch.toLowerCase())
+  const filteredGoals = goals.filter(g => 
+    g.label.toLowerCase().includes(goalSearch.toLowerCase())
   )
 
   // Close dropdowns when clicking outside
@@ -110,8 +100,8 @@ function SearchBar({ onSearch, isLoading }) {
       if (gradeRef.current && !gradeRef.current.contains(event.target)) {
         setShowGradeDropdown(false)
       }
-      if (institutionRef.current && !institutionRef.current.contains(event.target)) {
-        setShowInstitutionDropdown(false)
+      if (goalRef.current && !goalRef.current.contains(event.target)) {
+        setShowGoalDropdown(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -125,7 +115,7 @@ function SearchBar({ onSearch, isLoading }) {
         query: query.trim(), 
         subject: subject || null, 
         grade_level: gradeLevel || null,
-        institution_type: institutionType || null
+        goal: goal || null
       })
     }
   }
@@ -172,7 +162,7 @@ function SearchBar({ onSearch, isLoading }) {
               onClick={() => {
                 setShowSubjectDropdown(!showSubjectDropdown)
                 setShowGradeDropdown(false)
-                setShowInstitutionDropdown(false)
+                setShowGoalDropdown(false)
               }}
               disabled={isLoading}
             >
@@ -222,7 +212,7 @@ function SearchBar({ onSearch, isLoading }) {
               onClick={() => {
                 setShowGradeDropdown(!showGradeDropdown)
                 setShowSubjectDropdown(false)
-                setShowInstitutionDropdown(false)
+                setShowGoalDropdown(false)
               }}
               disabled={isLoading}
             >
@@ -264,45 +254,45 @@ function SearchBar({ onSearch, isLoading }) {
             )}
           </div>
 
-          {/* Institution Type Dropdown */}
-          <div className="custom-dropdown" ref={institutionRef}>
+          {/* Teaching Goal Dropdown */}
+          <div className="custom-dropdown" ref={goalRef}>
             <button
               type="button"
               className="dropdown-trigger"
               onClick={() => {
-                setShowInstitutionDropdown(!showInstitutionDropdown)
+                setShowGoalDropdown(!showGoalDropdown)
                 setShowSubjectDropdown(false)
                 setShowGradeDropdown(false)
               }}
               disabled={isLoading}
             >
               <span className="dropdown-label">
-                {institutionTypes.find(i => i.value === institutionType)?.icon || '🏫'} {getSelectedLabel(institutionType, institutionTypes)}
+                {goals.find(g => g.value === goal)?.icon || '🎯'} {getSelectedLabel(goal, goals)}
               </span>
               <ChevronDown size={18} />
             </button>
-            {showInstitutionDropdown && (
+            {showGoalDropdown && (
               <div className="dropdown-menu">
                 <div className="dropdown-search">
                   <Search size={16} />
                   <input
                     type="text"
-                    placeholder="Search institutions..."
-                    value={institutionSearch}
-                    onChange={(e) => setInstitutionSearch(e.target.value)}
+                    placeholder="Search goals..."
+                    value={goalSearch}
+                    onChange={(e) => setGoalSearch(e.target.value)}
                     onClick={(e) => e.stopPropagation()}
                   />
                 </div>
                 <div className="dropdown-options">
-                  {filteredInstitutions.map(option => (
+                  {filteredGoals.map(option => (
                     <button
                       key={option.value}
                       type="button"
-                      className={`dropdown-option ${institutionType === option.value ? 'selected' : ''}`}
+                      className={`dropdown-option ${goal === option.value ? 'selected' : ''}`}
                       onClick={() => {
-                        setInstitutionType(option.value)
-                        setShowInstitutionDropdown(false)
-                        setInstitutionSearch('')
+                        setGoal(option.value)
+                        setShowGoalDropdown(false)
+                        setGoalSearch('')
                       }}
                     >
                       <span className="option-icon">{option.icon}</span>

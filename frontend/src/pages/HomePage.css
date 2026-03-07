@@ -295,89 +295,6 @@
   font-weight: 500;
 }
 
-/* Testimonials Section */
-.testimonials-section {
-  max-width: 1200px;
-  margin: 80px auto 40px;
-  padding: 0 20px;
-  width: 100%;
-}
-
-.testimonials-title {
-  font-size: 44px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 48px;
-  text-align: center;
-  letter-spacing: -1px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 28px;
-  margin-bottom: 60px;
-}
-
-.testimonial-card {
-  background: var(--bg-tertiary);
-  padding: 36px;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-  border: 2px solid var(--border);
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.testimonial-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
-  border-color: var(--primary);
-}
-
-.testimonial-text {
-  font-size: 16px;
-  color: var(--text-secondary);
-  line-height: 1.8;
-  margin-bottom: 24px;
-  font-style: italic;
-  font-weight: 500;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.author-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  color: white;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.author-info h4 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 4px 0;
-}
-
-.author-info p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin: 0;
-  font-weight: 500;
-}
-
 /* Full-screen coverage elements */
 .fullscreen-divider {
   width: 100vw;
@@ -393,8 +310,7 @@
   }
   
   .examples-title,
-  .features-title,
-  .testimonials-title {
+  .features-title {
     font-size: 36px;
   }
   
@@ -418,8 +334,7 @@
   }
   
   .examples-title,
-  .features-title,
-  .testimonials-title {
+  .features-title {
     font-size: 28px;
     margin-bottom: 30px;
   }

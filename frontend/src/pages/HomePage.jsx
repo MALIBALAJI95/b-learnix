@@ -46,33 +46,13 @@ const HomePage = () => {
     { number: '24/7', label: 'Co-Pilot Support' }
   ];
 
-  const testimonials = [
-    {
-      text: "B-Learnix AI has transformed how I plan my lessons. I can find the perfect tool in seconds!",
-      author: "Sarah M.",
-      role: "5th Grade Science Teacher",
-      avatar: "SM"
-    },
-    {
-      text: "The step-by-step guides and prompt templates save me hours every week. Absolutely amazing!",
-      author: "James K.",
-      role: "High School Math Teacher",
-      avatar: "JK"
-    },
-    {
-      text: "Finally, an AI tool designed specifically for teachers. It understands what we need in the classroom.",
-      author: "Maria L.",
-      role: "Middle School English Teacher",
-      avatar: "ML"
-    }
-  ];
-
   const handleSearch = (searchParams) => {
     navigate('/results', {
       state: {
         query: searchParams.query,
         subject: searchParams.subject || '',
         grade: searchParams.grade_level || '',
+        goal: searchParams.goal || '',
         triggerSearch: true
       }
     });
@@ -150,25 +130,6 @@ const HomePage = () => {
             <h3>Activity Ideas on Demand</h3>
             <p>Get engaging activity suggestions to move from planning into classroom execution faster.</p>
           </div>
-        </div>
-      </div>
-
-      {/* Testimonials Section */}
-      <div className="testimonials-section">
-        <h2 className="testimonials-title">What Teachers Are Saying</h2>
-        <div className="testimonials-grid">
-          {testimonials.map((testimonial, index) => (
-            <div key={index} className="testimonial-card">
-              <p className="testimonial-text">"{testimonial.text}"</p>
-              <div className="testimonial-author">
-                <div className="author-avatar">{testimonial.avatar}</div>
-                <div className="author-info">
-                  <h4>{testimonial.author}</h4>
-                  <p>{testimonial.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </div>

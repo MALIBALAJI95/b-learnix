@@ -19,10 +19,12 @@ export const useStore = create((set) => ({
   query: '',
   subject: '',
   grade: '',
+  goal: '',
   
   // Results state
   recommendations: [],
   lessonCopilot: null,
+  teacherGuidance: null,
   loading: false,
   error: null,
 
@@ -33,9 +35,11 @@ export const useStore = create((set) => ({
   setQuery: (query) => set({ query }),
   setSubject: (subject) => set({ subject }),
   setGrade: (grade) => set({ grade }),
+  setGoal: (goal) => set({ goal }),
   
   setRecommendations: (recommendations) => set({ recommendations }),
   setLessonCopilot: (lessonCopilot) => set({ lessonCopilot }),
+  setTeacherGuidance: (teacherGuidance) => set({ teacherGuidance }),
   setLoading: (loading) => set({ loading }),
   setError: (error) => set({ error }),
 
@@ -56,15 +60,18 @@ export const useStore = create((set) => ({
     query: '',
     subject: '',
     grade: '',
+    goal: '',
     recommendations: [],
     lessonCopilot: null,
+    teacherGuidance: null,
     error: null
   }),
 
   // Set search parameters
-  setSearchParams: (query, subject, grade) => set({
+  setSearchParams: (query, subject, grade, goal) => set({
     query,
     subject,
-    grade
+    grade,
+    goal: goal || ''
   })
 }));

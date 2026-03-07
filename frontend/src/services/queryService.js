@@ -16,14 +16,16 @@ const apiClient = axios.create({
  * @param {string} params.query - User's query
  * @param {string} params.subject - Subject filter
  * @param {string} params.grade_level - Grade level filter
+ * @param {string} params.goal - Teaching goal filter
  * @returns {Promise<Object>} - { success: boolean, data?: Object, error?: string }
  */
-export const queryAPI = async ({ query, subject = '', grade_level = '' }) => {
+export const queryAPI = async ({ query, subject = '', grade_level = '', goal = '' }) => {
   try {
     const response = await apiClient.post('/api/v1/query', {
       query,
       subject: subject || undefined,
-      grade_level: grade_level || undefined
+      grade_level: grade_level || undefined,
+      goal: goal || undefined
     });
 
     return {

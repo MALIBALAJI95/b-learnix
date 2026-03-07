@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowLeft, CheckCircle, AlertCircle, Zap, ClipboardList, Lightbulb, GraduationCap, FileText } from 'lucide-react';
+import { Search, ArrowLeft, CheckCircle, AlertCircle, Zap, ClipboardList, Lightbulb, GraduationCap, FileText, Copy, Check } from 'lucide-react';
 import ToolRecommendations from '../components/ToolRecommendations';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { useStore } from '../store/useStore';
@@ -13,6 +13,7 @@ const ResultsPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchPerformed, setSearchPerformed] = useState(false);
+  const [promptCopied, setPromptCopied] = useState(false);
   
   const recommendations = useStore((state) => state.recommendations);
   const setRecommendations = useStore((state) => state.setRecommendations);
@@ -24,6 +25,10 @@ const ResultsPage = () => {
   const setSubject = useStore((state) => state.setSubject);
   const grade = useStore((state) => state.grade);
   const setGrade = useStore((state) => state.setGrade);
+  const goal = useStore((state) => state.goal);
+  const setGoal = useStore((state) => state.setGoal);
+  const teacherGuidance = useStore((state) => state.teacherGuidance);
+  const setTeacherGuidance = useStore((state) => state.setTeacherGuidance);
 
   // Handle location state for direct navigation
   useEffect(() => {
@@ -31,11 +36,12 @@ const ResultsPage = () => {
       setQuery(location.state.query);
       setSubject(location.state.subject);
       setGrade(location.state.grade);
-      performSearch(location.state.query, location.state.subject, location.state.grade);
+      setGoal(location.state.goal || '');
+      performSearch(location.state.query, location.state.subject, location.state.grade, location.state.goal || '');
     }
   }, [location.state]);
 
-  const performSearch = async (searchQuery, searchSubject, searchGrade) => {
+  const performSearch = async (searchQuery, searchSubject, searchGrade, searchGoal) => {
     if (!searchQuery.trim()) {
       setError('Please enter a search query');
       return;
@@ -49,18 +55,22 @@ const ResultsPage = () => {
       const result = await queryAPI({
         query: searchQuery,
         subject: searchSubject,
-        grade_level: searchGrade
+        grade_level: searchGrade,
+        goal: searchGoal
       });
 
       if (result.success) {
         setRecommendations(result.data.recommendations);
         setLessonCopilot(result.data.lesson_copilot || null);
+        setTeacherGuidance(result.data.teacher_guidance || null);
       } else {
         setLessonCopilot(null);
+        setTeacherGuidance(null);
         setError(result.error || 'Failed to fetch recommendations');
       }
     } catch (err) {
       setLessonCopilot(null);
+      setTeacherGuidance(null);
       setError('An error occurred while fetching recommendations');
       console.error(err);
     } finally {
@@ -70,11 +80,23 @@ const ResultsPage = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    performSearch(query, subject, grade);
+    performSearch(query, subject, grade, goal);
   };
 
   const handleNewSearch = () => {
     navigate('/');
+  };
+
+  const handleCopyPrompt = async () => {
+    if (!teacherGuidance?.required_prompt) return;
+
+    try {
+      await navigator.clipboard.writeText(teacherGuidance.required_prompt);
+      setPromptCopied(true);
+      setTimeout(() => setPromptCopied(false), 1800);
+    } catch (copyError) {
+      console.error('Failed to copy prompt:', copyError);
+    }
   };
 
   return (
@@ -107,6 +129,12 @@ const ResultsPage = () => {
                   <div className="filter-tag">
                     <span className="tag-label">Grade:</span>
                     <span>{grade}</span>
+                  </div>
+                )}
+                {goal && (
+                  <div className="filter-tag">
+                    <span className="tag-label">Goal:</span>
+                    <span>{goal}</span>
                   </div>
                 )}
               </div>
@@ -167,6 +195,21 @@ const ResultsPage = () => {
                   <option value="Graduate">Graduate</option>
                 </select>
               </div>
+              <div className="form-group">
+                <label htmlFor="goal-filter">Goal</label>
+                <select
+                  id="goal-filter"
+                  value={goal}
+                  onChange={(e) => setGoal(e.target.value)}
+                  className="refine-select"
+                >
+                  <option value="">Auto Detect</option>
+                  <option value="Lesson plan">Lesson Plan</option>
+                  <option value="Activity">Activity</option>
+                  <option value="Assessment">Assessment</option>
+                  <option value="Content">Content</option>
+                </select>
+              </div>
               <button type="submit" className="refine-button" disabled={loading}>
                 <Search size={18} />
                 <span>{loading ? 'Searching...' : 'Search'}</span>
@@ -219,6 +262,75 @@ const ResultsPage = () => {
                 Workflow-ready output for teachers: lesson plan, tools, activities, assessment, and rubric.
               </p>
             </div>
+
+            {teacherGuidance && (
+              <section className="copilot-section teacher-guidance-section">
+                <div className="copilot-header">
+                  <h2>
+                    <ClipboardList size={24} />
+                    Teacher Flow Guidance
+                  </h2>
+                  <p>
+                    Best tool: <strong>{teacherGuidance.best_tool_name}</strong> for {teacherGuidance.subject} ({teacherGuidance.grade_level}) and goal: {teacherGuidance.goal}.
+                  </p>
+                </div>
+                <div className="copilot-grid">
+                  <article className="copilot-card">
+                    <h3><Lightbulb size={18} /> Why This Tool</h3>
+                    <p>{teacherGuidance.why_this_tool}</p>
+                  </article>
+                  <article className="copilot-card">
+                    <h3><GraduationCap size={18} /> How To Use In Class</h3>
+                    <ul className="guidance-list">
+                      {(teacherGuidance.how_to_use_in_class || []).map((step, index) => (
+                        <li key={`how-${index}`}>{step}</li>
+                      ))}
+                    </ul>
+                  </article>
+                  <article className="copilot-card prompt-card">
+                    <h3><FileText size={18} /> Required Prompt</h3>
+                    <p className="prompt-helper-text">Use this prompt directly for faster classroom preparation.</p>
+                    <div className="prompt-actions">
+                      <button type="button" className="prompt-copy-button" onClick={handleCopyPrompt}>
+                        {promptCopied ? <Check size={16} /> : <Copy size={16} />}
+                        <span>{promptCopied ? 'Copied' : 'Copy Prompt'}</span>
+                      </button>
+                    </div>
+                    <pre className="required-prompt-box">{teacherGuidance.required_prompt}</pre>
+                  </article>
+                  <article className="copilot-card activity-card">
+                    <h3><Zap size={18} /> 10-Minute Activity</h3>
+                    <p className="activity-title"><strong>{teacherGuidance.classroom_activity?.title}</strong></p>
+                    <p><strong>Duration:</strong> {teacherGuidance.classroom_activity?.duration}</p>
+                    <ul className="guidance-list">
+                      {(teacherGuidance.classroom_activity?.steps || []).map((step, index) => (
+                        <li key={`activity-${index}`}>{step}</li>
+                      ))}
+                    </ul>
+                    {!!teacherGuidance.classroom_activity?.materials?.length && (
+                      <>
+                        <h4>Materials</h4>
+                        <ul className="guidance-list compact">
+                          {(teacherGuidance.classroom_activity.materials || []).map((material, index) => (
+                            <li key={`material-${index}`}>{material}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {!!teacherGuidance.classroom_activity?.learning_outcomes?.length && (
+                      <>
+                        <h4>Expected Outcomes</h4>
+                        <ul className="guidance-list compact">
+                          {(teacherGuidance.classroom_activity.learning_outcomes || []).map((outcome, index) => (
+                            <li key={`outcome-${index}`}>{outcome}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </article>
+                </div>
+              </section>
+            )}
 
             {lessonCopilot && (
               <section className="copilot-section">
