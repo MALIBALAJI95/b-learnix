@@ -1,11 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Sun, Moon } from 'lucide-react'
-import { useStore } from '../store/useStore'
+import { BookOpen } from 'lucide-react'
 import './Header.css'
 
 function Header() {
-  const { theme, toggleTheme } = useStore()
   
   return (
     <header className="header">
@@ -18,13 +16,8 @@ function Header() {
           </div>
         </Link>
         
-        <button 
-          className="theme-toggle" 
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-        </button>
+        <nav className="header-nav">
+        </nav>
       </div>
     </header>
   )

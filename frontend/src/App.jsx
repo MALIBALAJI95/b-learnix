@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import HomePage from './pages/HomePage'
-import ResultsPage from './pages/ResultsPage'
+import ToolsCatalog from './pages/ToolsCatalog'
 import Header from './components/Header'
 import { useStore } from './store/useStore'
 import './App.css'
@@ -20,8 +19,7 @@ function App() {
         <Header />
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/results" element={<ResultsPage />} />
+            <Route path="/" element={<ToolsCatalog />} />
           </Routes>
         </main>
       </div>
