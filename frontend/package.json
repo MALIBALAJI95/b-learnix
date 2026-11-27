@@ -1,6 +1,13 @@
 {
   "name": "b-learnix-ai-frontend",
   "version": "1.0.0",
+  "description": "Open-source React catalog of curated AI teaching tools, step-by-step classroom guides, and copy-ready master prompts for educators.",
+  "license": "MIT",
+  "homepage": "https://b-learnix.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MALIBALAJI95/b-learnix.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {

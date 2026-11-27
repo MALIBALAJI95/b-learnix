@@ -2,9 +2,15 @@
 
 **Curated AI Teaching Tools and Classroom Master Prompts for Educators**
 
-**Live App:** [https://b-learnix.vercel.app/](https://b-learnix.vercel.app/)
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?logo=vercel)](https://b-learnix.vercel.app/)
+[![Frontend CI](https://github.com/MALIBALAJI95/b-learnix/actions/workflows/ci.yml/badge.svg)](https://github.com/MALIBALAJI95/b-learnix/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-B-Learnix AI is an open-source React web application that helps teachers discover vetted AI teaching tools, inspect quick step-by-step usage guides, and copy classroom-ready master prompts with customizable placeholders.
+**Live Deployment:** [https://b-learnix.vercel.app/](https://b-learnix.vercel.app/)
+
+## Overview
+
+**B-Learnix AI** is an open-source React web application designed to help K–12 and higher-education teachers discover vetted AI teaching tools, follow practical step-by-step setup guides, and copy classroom-ready master prompts with customizable placeholders (`{grade_level}`, `{subject}`, `{topic}`, and more). Built as a zero-login, client-side static web app and deployed on Vercel, it gives educators instant access to curated workflows across lesson planning, student tutoring, reading adaptation, interactive classroom engagement, feedback, quizzes, and presentations.
 
 ---
 
