@@ -2,6 +2,8 @@
 
 **Curated AI Teaching Tools and Classroom Master Prompts for Educators**
 
+**Live App:** [https://b-learnix.vercel.app/](https://b-learnix.vercel.app/)
+
 B-Learnix AI is an open-source React web application that helps teachers discover vetted AI teaching tools, inspect quick step-by-step usage guides, and copy classroom-ready master prompts with customizable placeholders.
 
 ---
@@ -31,7 +33,7 @@ For full implementation details, see [docs/FEATURES.md](docs/FEATURES.md).
 
 ## How It Works
 
-1. Open B-Learnix AI in your browser (`http://localhost:5173` in local development).
+1. Open B-Learnix AI at [https://b-learnix.vercel.app/](https://b-learnix.vercel.app/) (or `http://localhost:5173` in local development).
 2. Browse the 14 tool cards or type a keyword (such as `lesson planning`, `quiz`, or `assessment`) into the search bar.
 3. Hover or focus/activate a tool name to read its step-by-step **How to Use** guide.
 4. Click the external link icon to open the tool's website or the book icon to view its official documentation.
