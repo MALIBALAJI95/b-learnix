@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug, broken tool link, or UI issue in B-Learnix AI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! Please check existing issues before opening a new one.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug or broken link.
+      placeholder: Describe what went wrong...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: How can maintainers reproduce this issue?
+      value: |
+        1. Open B-Learnix AI at '...'
+        2. Search or click on '...'
+        3. Observe '...'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / Environment
+      description: Operating system, browser, and Node.js version (if running locally).
+      placeholder: e.g., macOS 15, Chrome 130, Node 22
+    validations:
+      required: false

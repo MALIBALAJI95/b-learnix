@@ -1,16 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, Copy, Check } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 import './ToolCard.css';
 
 const ToolCard = ({ tool }) => {
   const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState('steps');
   const [copiedPrompt, setCopiedPrompt] = useState(null);
+  const copyTimerRef = useRef(null);
 
-  const handleCopyPrompt = (promptText, index) => {
-    navigator.clipboard.writeText(promptText);
-    setCopiedPrompt(index);
-    setTimeout(() => setCopiedPrompt(null), 2000);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyPrompt = async (promptText, index) => {
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+
+    const copied = await copyToClipboard(promptText);
+    if (copied) {
+      setCopiedPrompt(index);
+      copyTimerRef.current = setTimeout(() => setCopiedPrompt(null), 2000);
+    }
   };
 
   const tags = tool.tags || [];
@@ -34,27 +50,47 @@ const ToolCard = ({ tool }) => {
             target="_blank"
             rel="noopener noreferrer"
             className="visit-button"
+            aria-label={`Visit ${tool.name} (opens in a new tab)`}
             onClick={(e) => e.stopPropagation()}
           >
-            <ExternalLink size={16} />
+            <ExternalLink size={16} aria-hidden="true" />
             Visit
           </a>
-          <button className="expand-button">
-            {expanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+          <button
+            type="button"
+            className="expand-button"
+            aria-expanded={expanded}
+            aria-label={expanded ? `Collapse ${tool.name} details` : `Expand ${tool.name} details`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded(!expanded);
+            }}
+          >
+            {expanded ? (
+              <ChevronUp size={20} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={20} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {expanded && (
         <div className="tool-details">
-          <div className="tabs">
+          <div className="tabs" role="tablist" aria-label={`${tool.name} details`}>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'steps'}
               className={`tab ${activeTab === 'steps' ? 'active' : ''}`}
               onClick={() => setActiveTab('steps')}
             >
               Step-by-Step
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'prompts'}
               className={`tab ${activeTab === 'prompts' ? 'active' : ''}`}
               onClick={() => setActiveTab('prompts')}
             >
@@ -63,7 +99,7 @@ const ToolCard = ({ tool }) => {
           </div>
 
           {activeTab === 'steps' && (
-            <div className="tab-content">
+            <div className="tab-content" role="tabpanel">
               {steps.length > 0 ? (
                 <div className="steps-list">
                   {steps.map((step, index) => (
@@ -83,7 +119,7 @@ const ToolCard = ({ tool }) => {
           )}
 
           {activeTab === 'prompts' && (
-            <div className="tab-content">
+            <div className="tab-content" role="tabpanel">
               {prompts.length > 0 ? (
                 <div className="prompts-list">
                   {prompts.map((prompt, index) => (
@@ -91,14 +127,16 @@ const ToolCard = ({ tool }) => {
                       <div className="prompt-header">
                         <h4 className="prompt-title">{prompt.title}</h4>
                         <button
+                          type="button"
                           className="copy-button"
                           onClick={() => handleCopyPrompt(prompt.template, index)}
                           title="Copy prompt"
+                          aria-label={`Copy ${prompt.title} prompt`}
                         >
                           {copiedPrompt === index ? (
-                            <Check size={16} />
+                            <Check size={16} aria-hidden="true" />
                           ) : (
-                            <Copy size={16} />
+                            <Copy size={16} aria-hidden="true" />
                           )}
                         </button>
                       </div>

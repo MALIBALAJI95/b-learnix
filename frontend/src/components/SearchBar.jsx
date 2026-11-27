@@ -95,18 +95,29 @@ function SearchBar({ onSearch, isLoading }) {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (subjectRef.current && !subjectRef.current.contains(event.target)) {
-        setShowSubjectDropdown(false)
+        setShowSubjectDropdown(false);
       }
       if (gradeRef.current && !gradeRef.current.contains(event.target)) {
-        setShowGradeDropdown(false)
+        setShowGradeDropdown(false);
       }
       if (goalRef.current && !goalRef.current.contains(event.target)) {
-        setShowGoalDropdown(false)
+        setShowGoalDropdown(false);
       }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowSubjectDropdown(false);
+        setShowGradeDropdown(false);
+        setShowGoalDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -135,6 +146,7 @@ function SearchBar({ onSearch, isLoading }) {
             <input
               type="text"
               className="search-input-main"
+              aria-label="Describe what you want to create"
               placeholder="What do you want to create? (e.g., 'Create a physics worksheet for engineering students')"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -144,9 +156,10 @@ function SearchBar({ onSearch, isLoading }) {
               <button
                 type="button"
                 className="clear-button"
+                aria-label="Clear search"
                 onClick={() => setQuery('')}
               >
-                <X size={18} />
+                <X size={18} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -159,6 +172,8 @@ function SearchBar({ onSearch, isLoading }) {
             <button
               type="button"
               className="dropdown-trigger"
+              aria-haspopup="listbox"
+              aria-expanded={showSubjectDropdown}
               onClick={() => {
                 setShowSubjectDropdown(!showSubjectDropdown)
                 setShowGradeDropdown(false)
@@ -209,6 +224,8 @@ function SearchBar({ onSearch, isLoading }) {
             <button
               type="button"
               className="dropdown-trigger"
+              aria-haspopup="listbox"
+              aria-expanded={showGradeDropdown}
               onClick={() => {
                 setShowGradeDropdown(!showGradeDropdown)
                 setShowSubjectDropdown(false)
@@ -259,6 +276,8 @@ function SearchBar({ onSearch, isLoading }) {
             <button
               type="button"
               className="dropdown-trigger"
+              aria-haspopup="listbox"
+              aria-expanded={showGoalDropdown}
               onClick={() => {
                 setShowGoalDropdown(!showGoalDropdown)
                 setShowSubjectDropdown(false)

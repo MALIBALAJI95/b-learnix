@@ -1,0 +1,41 @@
+name: Feature Request / Tool Suggestion
+description: Suggest a new AI teaching tool, prompt improvement, or application feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea to improve B-Learnix AI or suggest an AI teaching tool to add to the catalog.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request Type
+      options:
+        - Suggest a new AI teaching tool
+        - Improve an existing guide or master prompt
+        - UI / Accessibility enhancement
+        - Developer experience / Testing
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Classroom Need
+      description: What educator workflow or gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / Tool Details
+      description: If suggesting a tool, please include its name, official URL, documentation URL, free/paid status, and a sample master prompt.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Additional Context
+      description: Add any screenshots, links, or examples.
+    validations:
+      required: false
